@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onurhan Games | Indie Mobile Game Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #04060b;
+            --bg-surface: #0a0e1a;
+            --bg-card: #0f1626;
+            --blue-primary: #0077ff;
+            --blue-electric: #00d4ff;
+            --blue-glow: rgba(0, 119, 255, 0.4);
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --border-color: rgba(0, 162, 255, 0.22);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Arka Plan Siber Izgara ve Parçacıklar */
+        .cyber-grid-bg {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(to right, rgba(0, 119, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 119, 255, 0.04) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.1rem 8%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(4, 6, 11, 0.88);
+            backdrop-filter: blur(18px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .logo {
+            font-size: 1.65rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-box {
+            width: 34px;
+            height: 34px;
+            background: linear-gradient(135deg, var(--blue-primary), var(--blue-electric));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.1rem;
+            color: #000;
+            box-shadow: 0 0 15px var(--blue-glow);
+        }
+
+        .logo span {
+            color: var(--blue-electric);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(90deg, var(--blue-primary), var(--blue-electric));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--blue-primary), #0055cc);
+            color: #fff;
+            padding: 0.55rem 1.3rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px var(--blue-glow);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 212, 255, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8.5rem 8% 4rem;
+            gap: 3.5rem;
+        }
+
+        .hero-left {
+            flex: 1.1;
+            animation: fadeInLeft 0.9s ease forwards;
+        }
+
+        .play-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 119, 255, 0.12);
+            border: 1px solid var(--border-color);
+            color: var(--blue-electric);
+            padding: 0.45rem 1.1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--blue-electric);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--blue-electric);
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .hero h1 {
+            font-size: 3.9rem;
+            line-height: 1.08;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, #0088ff, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            margin-bottom: 2.3rem;
+            max-width: 560px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.2rem;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0077ff, #00b4ff);
+            color: #fff;
+            box-shadow: 0 10px 30px var(--blue-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(0, 212, 255, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--blue-electric);
+            transform: translateY(-4px);
+        }
+
+        /* Sağ Taraf: Dolu Dolu İnteraktif Oyun Motoru & Stüdyo HUD Paneli */
+        .hero-right {
+            flex: 0.95;
+            display: flex;
+            justify-content: center;
+            animation: fadeInRight 0.9s ease forwards;
+        }
+
+        .studio-hud {
+            width: 100%;
+            max-width: 460px;
+            background: linear-gradient(160deg, #0e1526, #070b14);
+            border: 1px solid var(--border-color);
+            border-radius: 22px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9), 0 0 50px rgba(0, 119, 255, 0.18);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hud-topbar {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.9rem 1.3rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .window-dots {
+            display: flex;
+            gap: 7px;
+        }
+
+        .window-dots span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .window-dots span:nth-child(1) { background: #ff5f56; }
+        .window-dots span:nth-child(2) { background: #ffbd2e; }
+        .window-dots span:nth-child(3) { background: #27c93f; }
+
+        .hud-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--blue-electric);
+            letter-spacing: 0.5px;
+        }
+
+        .hud-viewport {
+            padding: 1.8rem;
+            position: relative;
+            background: radial-gradient(circle at center, rgba(0, 119, 255, 0.15), transparent 70%);
+        }
+
+        /* 3D Hareketli Oyun Radarı / Küp Simülasyonu */
+        .radar-box {
+            height: 160px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 14px;
+            background: rgba(4, 6, 11, 0.75);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 1.4rem;
+        }
+
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--blue-electric), transparent);
+            box-shadow: 0 0 15px var(--blue-electric);
+            animation: scanMove 3s linear infinite;
+        }
+
+        @keyframes scanMove {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+
+        .cube-spinner {
+            width: 54px;
+            height: 54px;
+            border: 2px solid var(--blue-electric);
+            border-radius: 12px;
+            transform: rotate(45deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 25px var(--blue-glow);
+            animation: rotateCube 6s ease-in-out infinite;
+            margin-bottom: 0.9rem;
+        }
+
+        .cube-inner {
+            width: 24px;
+            height: 24px;
+            background: var(--blue-primary);
+            border-radius: 4px;
+        }
+
+        @keyframes rotateCube {
+            0%, 100% { transform: rotate(45deg) scale(1); }
+            50% { transform: rotate(225deg) scale(1.12); }
+        }
+
+        .viewport-status {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .hud-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.8rem;
+            margin-bottom: 1.3rem;
+        }
+
+        .metric-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 0.8rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .metric-box small {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .metric-box strong {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            color: var(--blue-electric);
+        }
+
+        .hud-terminal {
+            background: #030509;
+            border: 1px solid rgba(0, 119, 255, 0.2);
+            border-radius: 10px;
+            padding: 0.9rem 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            color: #94a3b8;
+        }
+
+        .hud-terminal div {
+            margin-bottom: 0.25rem;
+        }
+
+        .hud-terminal span.ok {
+            color: #10b981;
+        }
+
+        .hud-terminal span.info {
+            color: var(--blue-electric);
+        }
+
+        /* Genel Bölüm Ayarları */
+        section {
+            padding: 6.5rem 8%;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-tag {
+            color: var(--blue-electric);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 span {
+            color: var(--blue-primary);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* GAMES BÖLÜMÜ (Özel Sekme & Coming Soon Vitrini) */
+        .games-notice-bar {
+            background: linear-gradient(90deg, rgba(0, 119, 255, 0.15), rgba(0, 212, 255, 0.08));
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .games-notice-bar p {
+            font-weight: 600;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-badge-soon {
+            background: var(--blue-primary);
+            color: #fff;
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 2.2rem;
+        }
+
+        .game-slot-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-slot-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--blue-electric);
+            box-shadow: 0 20px 45px rgba(0, 119, 255, 0.2);
+        }
+
+        .game-cover-placeholder {
+            height: 200px;
+            background: linear-gradient(135deg, #091122, #0d1b36);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+        }
+
+        .game-cover-placeholder::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(0, 119, 255, 0.2) 0%, transparent 60%);
+            animation: pulseGlow 4s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            from { transform: scale(0.9); opacity: 0.6; }
+            to { transform: scale(1.2); opacity: 1; }
+        }
+
+        .lock-circle {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(0, 119, 255, 0.15);
+            border: 1px solid var(--blue-electric);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+            z-index: 1;
+            box-shadow: 0 0 25px var(--blue-glow);
+        }
+
+        .cover-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--blue-electric);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            z-index: 1;
+        }
+
+        .game-card-body {
+            padding: 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .game-card-body h3 {
+            font-size: 1.45rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .game-card-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .game-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .play-store-pill {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.35rem 0.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        /* Studio Tech & Philosophy */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .value-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 2.5rem;
+            border-radius: 22px;
+            transition: all 0.4s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--border-color);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .icon-box {
+            width: 56px;
+            height: 56px;
+            background: rgba(0, 119, 255, 0.14);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            color: var(--blue-electric);
+        }
+
+        .value-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .value-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Roadmap Bölümü */
+        .roadmap-container {
+            background: var(--bg-surface);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 28px;
+            padding: 3.5rem;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .step-card {
+            background: var(--bg-dark);
+            padding: 1.8rem;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .step-card.active {
+            border-color: var(--blue-primary);
+            box-shadow: 0 0 25px rgba(0, 119, 255, 0.1);
+        }
+
+        .step-num {
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--blue-electric);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .step-card h4 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 3.5rem;
+            align-items: center;
+            background: var(--bg-card);
+            padding: 4rem;
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .about-content h3 {
+            font-size: 2.1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .about-content h3 span {
+            color: var(--blue-electric);
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+        }
+
+        .dev-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .dev-tag {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .stat-box {
+            background: var(--bg-dark);
+            padding: 2rem 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.3s;
+        }
+
+        .stat-box:hover {
+            border-color: var(--blue-electric);
+            transform: translateY(-5px);
+        }
+
+        .stat-box h4 {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--blue-electric);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-box span {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            background: var(--bg-surface);
+            padding: 3.5rem;
+            border-radius: 28px;
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info h3 span {
+            color: var(--blue-electric);
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .email-card {
+            background: var(--bg-dark);
+            border: 1px dashed var(--blue-electric);
+            padding: 1.2rem 1.5rem;
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .email-card span {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .notify-box {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .notify-box h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .notify-box p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .input-group input {
+            flex: 1;
+            padding: 0.9rem 1.2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: var(--bg-dark);
+            color: #fff;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: var(--blue-electric);
+        }
+
+        /* Footer */
+        footer {
+            background: #020306;
+            padding: 3rem 8%;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .privacy-link {
+            background: none;
+            border: none;
+            color: var(--blue-electric);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .privacy-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Privacy Policy Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .modal-box {
+            background: var(--bg-card);
+            border: 1px solid var(--blue-electric);
+            border-radius: 24px;
+            max-width: 650px;
+            width: 100%;
+            padding: 2.5rem;
+            position: relative;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.5rem;
+            font-size: 1.8rem;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            color: var(--blue-electric);
+        }
+
+        .modal-box h3 {
+            color: var(--blue-electric);
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-box h4 {
+            color: #fff;
+            margin: 1.2rem 0 0.4rem;
+        }
+
+        .modal-box p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Animasyonlar */
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 960px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 7.5rem; }
+            .hero h1 { font-size: 2.9rem; }
+            .hero p { margin: 0 auto 2rem; }
+            .btn-group { justify-content: center; }
+            .about-grid, .contact-grid { grid-template-columns: 1fr; padding: 2rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cyber-grid-bg"></div>
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Navbar (Games sekmesi eklendi) -->
+    <nav>
+        <a href="#home" class="logo">
+            <div class="logo-box">O</div>
+            ONURHAN <span>GAMES</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#games">Games</a></li>
+            <li><a href="#roadmap">Roadmap</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#games" class="nav-cta">View Games</a>
+    </nav>
+
+    <!-- Home / Hero -->
+    <section id="home" class="hero">
+        <div class="hero-left">
+            <div class="play-badge">
+                <span class="dot"></span> Official Google Play Developer
+            </div>
+            <h1>Engineering Next-Gen <span>Mobile Games</span></h1>
+            <p>Onurhan Games is an independent mobile game studio based in Istanbul, dedicated to turning creative concepts into polished, high-performance Android gaming experiences.</p>
+            <div class="btn-group">
+                <a href="#games" class="btn btn-primary">Explore Games</a>
+                <a href="#about" class="btn btn-secondary">About Studio</a>
+            </div>
+        </div>
+
+        <!-- Sağ Taraf: Dolu Dolu İnteraktif Oyun Motoru / Stüdyo HUD Ekranı -->
+        <div class="hero-right">
+            <div class="studio-hud">
+                <div class="hud-topbar">
+                    <div class="window-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div class="hud-title">ONURHAN_ENGINE_v2.6 // STUDIO</div>
+                </div>
+                <div class="hud-viewport">
+                    <div class="radar-box">
+                        <div class="scan-line"></div>
+                        <div class="cube-spinner">
+                            <div class="cube-inner"></div>
+                        </div>
+                        <div class="viewport-status">BUILDING DEBUT TITLE...</div>
+                    </div>
+
+                    <div class="hud-metrics">
+                        <div class="metric-box">
+                            <small>Platform</small>
+                            <strong>Android</strong>
+                        </div>
+                        <div class="metric-box">
+                            <small>Target FPS</small>
+                            <strong>60 / 120</strong>
+                        </div>
+                        <div class="metric-box">
+                            <small>Store Status</small>
+                            <strong>Verified</strong>
+                        </div>
+                    </div>
+
+                    <div class="hud-terminal">
+                        <div><span class="ok">[OK]</span> Google Play Console Linked</div>
+                        <div><span class="info">[DEV]</span> Core Gameplay Mechanics: Active</div>
+                        <div><span class="info">[INFO]</span> Location: Istanbul, TR</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GAMES SEKMESİ & VİTRİNİ (Şu an oyun yok / Coming Soon) -->
+    <section id="games" class="reveal">
+        <div class="section-header">
+            <span class="section-tag">Game Portfolio</span>
+            <h2>Our <span>Games</span></h2>
+            <p>Browse our official mobile game catalog. New releases will be published directly here and on the Google Play Store.</p>
+        </div>
+
+        <div class="games-notice-bar">
+            <p>📢 <span>No games have been released yet. Our debut project is currently in active development!</span></p>
+            <span class="status-badge-soon">Coming Soon</span>
+        </div>
+
+        <div class="games-grid">
+            <!-- Oyun Slotu 1 -->
+            <div class="game-slot-card">
+                <div class="game-cover-placeholder">
+                    <div class="lock-circle">🔒</div>
+                    <span class="cover-tag">Coming Soon • Project #01</span>
+                </div>
+                <div class="game-card-body">
+                    <div>
+                        <h3>Unannounced Debut Title</h3>
+                        <p>Our very first mobile game is currently being engineered from scratch. Expect responsive controls, crisp visuals, and addictive gameplay.</p>
+                    </div>
+                    <div class="game-meta">
+                        <span>Status: <strong>In Production</strong></span>
+                        <span class="play-store-pill">Google Play</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Oyun Slotu 2 -->
+            <div class="game-slot-card">
+                <div class="game-cover-placeholder">
+                    <div class="lock-circle">⏳</div>
+                    <span class="cover-tag">Coming Soon • Project #02</span>
+                </div>
+                <div class="game-card-body">
+                    <div>
+                        <h3>Future Mobile Concept</h3>
+                        <p>Currently in the brainstorming and prototyping phase. Designed to bring fresh, creative mechanics to mobile players worldwide.</p>
+                    </div>
+                    <div class="game-meta">
+                        <span>Status: <strong>Concept Phase</strong></span>
+                        <span class="play-store-pill">Android</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Oyun Slotu 3 -->
+            <div class="game-slot-card">
+                <div class="game-cover-placeholder">
+                    <div class="lock-circle">🚀</div>
+                    <span class="cover-tag">Coming Soon • Studio Pipeline</span>
+                </div>
+                <div class="game-card-body">
+                    <div>
+                        <h3>More Titles on the Way</h3>
+                        <p>Onurhan Games is committed to building a growing library of quality mobile games. Stay tuned for official release dates and trailers.</p>
+                    </div>
+                    <div class="game-meta">
+                        <span>Status: <strong>Planned</strong></span>
+                        <span class="play-store-pill">Stay Tuned</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Studio Philosophy / Tech -->
+    <section id="vision" class="reveal">
+        <div class="section-header">
+            <span class="section-tag">Studio Standards</span>
+            <h2>Built for <span>Quality</span></h2>
+            <p>Combining creative game design with solid technical engineering.</p>
+        </div>
+
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="icon-box">💡</div>
+                <h3>Creative Ideas</h3>
+                <p>Every project begins with a unique concept designed to stand out and deliver memorable gameplay moments.</p>
+            </div>
+            <div class="value-card">
+                <div class="icon-box">⚙️</div>
+                <h3>Smooth Optimization</h3>
+                <p>Engineered for fast load times, stable frame rates, and battery-friendly performance on Android devices.</p>
+            </div>
+            <div class="value-card">
+                <div class="icon-box">🎯</div>
+                <h3>Polished Execution</h3>
+                <p>From UI animations to sound effects and physics, every detail is carefully tuned before release.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Bölümü -->
+    <section id="roadmap" class="reveal">
+        <div class="section-header">
+            <span class="section-tag">Development Timeline</span>
+            <h2>Studio <span>Roadmap</span></h2>
+            <p>Follow our step-by-step progress toward launching our first title on Google Play.</p>
+        </div>
+
+        <div class="roadmap-container">
+            <div class="steps-grid">
+                <div class="step-card active">
+                    <span class="step-num">Step 01 • Completed</span>
+                    <h4>Play Store Foundation</h4>
+                    <p>Established Onurhan Games and set up our official Google Play Developer presence.</p>
+                </div>
+                <div class="step-card active">
+                    <span class="step-num">Step 02 • Active Now</span>
+                    <h4>First Game Production</h4>
+                    <p>Building core mechanics, levels, and user interface for our upcoming debut title.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">Step 03 • Upcoming</span>
+                    <h4>Testing & Polish</h4>
+                    <p>Running performance tests on Android devices and refining gameplay balance.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">Step 04 • Coming Soon</span>
+                    <h4>Official Launch</h4>
+                    <p>Publishing our first game on the Google Play Store and adding it to the Games tab.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="reveal">
+        <div class="section-header">
+            <span class="section-tag">Developer Profile</span>
+            <h2>About <span>Onurhan Games</span></h2>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-content">
+                <h3>Hi, I'm <span>Onurhan</span></h3>
+                <p>I am a solo independent mobile game developer based in <strong>Istanbul, Turkey</strong>. I founded Onurhan Games with one clear mission: turning creative ideas into successful, polished mobile projects.</p>
+                <p>As a one-person studio, I handle every stage of development personally—from game design and coding to optimization and publishing on the Google Play Store. Although we don't have any released titles on the store yet, our foundation is ready and our first game is coming soon.</p>
+                
+                <div class="dev-badges">
+                    <span class="dev-tag">Istanbul, Turkey</span>
+                    <span class="dev-tag">Solo Indie Developer</span>
+                    <span class="dev-tag">Google Play Developer</span>
+                    <span class="dev-tag">Creative Game Projects</span>
+                </div>
+            </div>
+
+            <div class="stats-cards">
+                <div class="stat-box">
+                    <h4>Solo</h4>
+                    <span>Indie Studio</span>
+                </div>
+                <div class="stat-box">
+                    <h4>IST</h4>
+                    <span>Istanbul, Turkey</span>
+                </div>
+                <div class="stat-box">
+                    <h4>Play</h4>
+                    <span>Store Verified</span>
+                </div>
+                <div class="stat-box">
+                    <h4>100%</h4>
+                    <span>Original Vision</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="reveal">
+        <div class="contact-grid">
+            <div class="contact-info">
+                <span class="section-tag">Get In Touch</span>
+                <h3>Contact <span>Us</span></h3>
+                <p>Have a question, feedback, or business inquiry? You can reach out directly via our official Gmail address below.</p>
+                
+                <div class="email-card">
+                    <span id="studioEmail">Oynamir770@gmail.com</span>
+                    <button class="btn btn-primary" onclick="copyEmail()" id="copyBtn" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Copy</button>
+                </div>
+
+                <div style="margin-top: 1.2rem;">
+                    <a href="mailto:Oynamir770@gmail.com" class="btn btn-secondary" style="width: 100%; justify-content: center;">Send Message via Email</a>
+                </div>
+            </div>
+
+            <div class="notify-box">
+                <h4>Get Notified on Launch</h4>
+                <p>Leave your email address to get notified as soon as our first game goes live on Google Play.</p>
+                <form class="input-group" onsubmit="handleSubscribe(event)">
+                    <input type="email" id="subInput" placeholder="Enter your email..." required>
+                    <button type="submit" class="btn btn-primary" style="padding: 0.9rem 1.4rem;">Notify Me</button>
+                </form>
+                <p id="subMessage" style="color: var(--blue-electric); margin-top: 0.8rem; font-weight: 600; display: none;">Thanks! You're on the launch notification list.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div>© 2026 <strong>Onurhan Games</strong>. Istanbul, Turkey. All rights reserved.</div>
+        <div class="footer-links">
+            <button class="privacy-link" onclick="openModal()">Privacy Policy</button>
+            <span>•</span>
+            <a href="mailto:Oynamir770@gmail.com" style="color: var(--text-muted); text-decoration: none;">Oynamir770@gmail.com</a>
+        </div>
+    </footer>
+
+    <!-- Privacy Policy Modal -->
+    <div id="privacyModal" class="modal">
+        <div class="modal-box">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3>Privacy Policy</h3>
+            <p><strong>Effective Date:</strong> December 2026</p>
+            <p>Onurhan Games ("we," "our," or "us") operates this website as the official informational portfolio for our independent mobile game studio.</p>
+            
+            <h4>1. No Data Collection</h4>
+            <p>This website is strictly informational. We do not use tracking cookies, behavioral analytics, or third-party advertising trackers to collect personal data from visitors.</p>
+            
+            <h4>2. Direct Email Communication</h4>
+            <p>If you send us a message at <strong>Oynamir770@gmail.com</strong>, your email address and message content are used solely to reply to your inquiry and are never shared with third parties.</p>
+            
+            <h4>3. Google Play Store Applications</h4>
+            <p>Upcoming mobile games published by Onurhan Games on the Google Play Store will include their own dedicated privacy policies in full compliance with Google Play Developer policies.</p>
+        </div>
+    </div>
+
+    <script>
+        // 1. Arka Plan Mavi Parçacık Animasyonu
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particlesArray = [];
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedY = Math.random() * -0.5 - 0.15;
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.opacity = Math.random() * 0.55 + 0.1;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                if (this.y < 0) {
+                    this.y = canvas.height;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.fillStyle = `rgba(0, 212, 255, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            for (let i = 0; i < 65; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        });
+
+        initParticles();
+        animateParticles();
+
+        // 2. Scroll Reveal Animasyonu
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 80) {
+                    el.classList.add('active');
+                }
+            });
+        }
+        window.addEventListener('scroll', reveal);
+        reveal();
+
+        // 3. E-posta Kopyalama
+        function copyEmail() {
+            const email = document.getElementById('studioEmail').innerText;
+            navigator.clipboard.writeText(email);
+            const btn = document.getElementById('copyBtn');
+            btn.innerText = 'Copied ✓';
+            btn.style.background = '#10b981';
+            setTimeout(() => {
+                btn.innerText = 'Copy';
+                btn.style.background = '';
+            }, 2500);
+        }
+
+        // 4. Bildirim Formu
+        function handleSubscribe(e) {
+            e.preventDefault();
+            document.getElementById('subInput').value = '';
+            document.getElementById('subMessage').style.display = 'block';
+        }
+
+        // 5. Privacy Policy Modal
+        function openModal() {
+            document.getElementById('privacyModal').style.display = 'flex';
+        }
+        function closeModal() {
+            document.getElementById('privacyModal').style.display = 'none';
+        }
+        window.onclick = function(e) {
+            const modal = document.getElementById('privacyModal');
+            if (e.target === modal) modal.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
